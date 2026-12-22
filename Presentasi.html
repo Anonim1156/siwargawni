@@ -1,173 +1,143 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentasi Terkunci</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentasi Terkunci</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            background-color: #ffffff;
-            color: #000000;
-            overflow: hidden;
-        }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #0b0f19;
+      color: #f9fafb;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
 
-        .lock-screen {
-            min-height: 100vh;
-            width: 100%;
-            background-color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            text-align: center;
-        }
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #0b0f19;
+    }
 
-        .container {
-            background-color: #ffffff;
-            padding: 40px 30px;
-            max-width: 640px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 24px;
-        }
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 24px;
+      border-radius: 16px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      text-align: center;
+    }
 
-        .logo-wrapper img {
-            max-width: 180px;
-            height: auto;
-            display: block;
-            border-radius: 8px;
-        }
+    .lock-card img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      margin-bottom: 16px;
+    }
 
-        h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #000000;
-            letter-spacing: -0.02em;
-        }
+    .lock-card h1 {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+    }
 
-        .btn-unlock {
-            background-color: #ffffff;
-            color: #000000;
-            border: 1.5px solid #000000;
-            padding: 14px 32px;
-            font-size: 1rem;
-            font-weight: 600;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background-color 0.2s, color 0.2s, transform 0.1s;
-        }
+    .btn-unlock {
+      display: inline-block;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #0b0f19;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-        .btn-unlock:hover {
-            background-color: #f3f4f6;
-        }
+    .video-stage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #000000;
+    }
 
-        .btn-unlock:active {
-            transform: scale(0.97);
-        }
+    .video-stage.active {
+      display: block;
+    }
 
-        /* Layar video fullscreen bersih tanpa kontrol */
-        .video-stage {
-            display: none;
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            background: #000000;
-            z-index: 9999;
-        }
+    #main-video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
 
-        video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-        }
-    </style>
+    #main-video::-webkit-media-controls {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-
-    <div id="lock-screen" class="lock-screen">
-        <div class="container">
-            <div class="logo-wrapper">
-                <a href="https://ibb.co.com/CsHkC7Qb" target="_blank" rel="noopener noreferrer">
-                    <img src="https://i.ibb.co.com/CsHkC7Qb/Desain-tanpa-judul-12.png" alt="Desain-tanpa-judul-12" border="0">
-                </a>
-            </div>
-
-            <h1>Presentasi ini terkunci</h1>
-
-            <button id="unlock-btn" class="btn-unlock">Buka akses nya </button>
-        </div>
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <img src="https://co.com" alt="Desain-tanpa-judul-12">
+      <h1>Presentasi ini terkunci</h1>
+      <button id="unlock-btn" class="btn-unlock">Buka akses nya </button>
     </div>
+  </div>
 
-    <div id="video-stage" class="video-stage">
-        <video id="main-video" src="/video.mp4" playsinline preload="auto"></video>
-             <source src="video.mp4" type="video/mp4">
-        </video>
-    </div>
+  <div id="video-stage" class="video-stage">
+    <video id="main-video" src="/video.mp4" playsinline preload="auto"></video>
+  </div>
 
-    <script>
-        const targetRedirect = 'https://canva.link/qsfd6fekeqb84kw';
-        const redirectSeconds = 20;
+  <script>
+    const targetRedirect = 'https://canva.link';
+    const redirectSeconds = 20;
 
-        const lockScreen = document.getElementById('lock-screen');
-        const videoStage = document.getElementById('video-stage');
-        const video = document.getElementById('main-video');
-        const unlockBtn = document.getElementById('unlock-btn');
+    const lockScreen = document.getElementById('lock-screen');
+    const videoStage = document.getElementById('video-stage');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const mainVideo = document.getElementById('main-video');
 
-        let timerStarted = false;
-        let redirectDone = false;
+    let redirectStarted = false;
 
-        function enterFullscreen() {
-            const el = document.documentElement;
-            if (el.requestFullscreen) {
-                el.requestFullscreen().catch(() => {});
-            } else if (el.webkitRequestFullscreen) {
-                el.webkitRequestFullscreen();
-            }
-        }
+    function startRedirectTimer() {
+      if (redirectStarted) return;
+      redirectStarted = true;
+      setTimeout(() => {
+        window.location.href = targetRedirect;
+      }, redirectSeconds * 1000);
+    }
 
-        function goToCanva() {
-            if (redirectDone) return;
-            redirectDone = true;
+    unlockBtn.addEventListener('click', () => {
+      lockScreen.style.display = 'none';
+      videoStage.classList.add('active');
+      mainVideo.src = '/video.mp4';
+      mainVideo.load();
+      mainVideo.play().catch(() => {
+        mainVideo.muted = true;
+        mainVideo.play().catch(() => {});
+      });
+      startRedirectTimer();
+    });
 
-            // Langsung arahkan di tab yang sama tanpa memanggil exitFullscreen()
-            window.location.replace(targetRedirect);
-        }
-
-        video.addEventListener('playing', function () {
-            if (timerStarted) return;
-            timerStarted = true;
-            setTimeout(goToCanva, redirectSeconds * 1000);
-        });
-
-        video.addEventListener('ended', goToCanva);
-
-        unlockBtn.addEventListener('click', async function () {
-            lockScreen.style.display = 'none';
-            videoStage.style.display = 'block';
-
-            enterFullscreen();
-
-            try {
-                await video.play();
-            } catch (err) {
-                video.muted = true;
-                await video.play().catch(() => {});
-            }
-        });
-    </script>
-
+    mainVideo.addEventListener('ended', () => {
+      window.location.href = targetRedirect;
+    });
+  </script>
 </body>
 </html>
