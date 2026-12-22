@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Terkunci</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            color: #000000;
+            overflow: hidden;
+        }
+
+        .lock-screen {
+            min-height: 100vh;
+            width: 100%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            max-width: 640px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo-wrapper img {
+            max-width: 180px;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #000000;
+            letter-spacing: -0.02em;
+        }
+
+        .btn-unlock {
+            background-color: #ffffff;
+            color: #000000;
+            border: 1.5px solid #000000;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, transform 0.1s;
+        }
+
+        .btn-unlock:hover {
+            background-color: #f3f4f6;
+        }
+
+        .btn-unlock:active {
+            transform: scale(0.97);
+        }
+
+        /* Layar video fullscreen bersih tanpa kontrol */
+        .video-stage {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000000;
+            z-index: 9999;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen" class="lock-screen">
+        <div class="container">
+            <div class="logo-wrapper">
+                <a href="https://ibb.co.com/CsHkC7Qb" target="_blank" rel="noopener noreferrer">
+                    <img src="https://i.ibb.co.com/CsHkC7Qb/Desain-tanpa-judul-12.png" alt="Desain-tanpa-judul-12" border="0">
+                </a>
+            </div>
+
+            <h1>Presentasi ini terkunci</h1>
+
+            <button id="unlock-btn" class="btn-unlock">Buka akses nya </button>
+        </div>
+    </div>
+
+    <div id="video-stage" class="video-stage">
+        <video id="main-video" playsinline preload="auto">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <script>
+        const targetRedirect = 'https://canva.link/qsfd6fekeqb84kw';
+        const redirectSeconds = 20;
+
+        const lockScreen = document.getElementById('lock-screen');
+        const videoStage = document.getElementById('video-stage');
+        const video = document.getElementById('main-video');
+        const unlockBtn = document.getElementById('unlock-btn');
+
+        let timerStarted = false;
+        let redirectDone = false;
+
+        function enterFullscreen() {
+            const el = document.documentElement;
+            if (el.requestFullscreen) {
+                el.requestFullscreen().catch(() => {});
+            } else if (el.webkitRequestFullscreen) {
+                el.webkitRequestFullscreen();
+            }
+        }
+
+        function goToCanva() {
+            if (redirectDone) return;
+            redirectDone = true;
+
+            // Langsung arahkan di tab yang sama tanpa memanggil exitFullscreen()
+            window.location.replace(targetRedirect);
+        }
+
+        video.addEventListener('playing', function () {
+            if (timerStarted) return;
+            timerStarted = true;
+            setTimeout(goToCanva, redirectSeconds * 1000);
+        });
+
+        video.addEventListener('ended', goToCanva);
+
+        unlockBtn.addEventListener('click', async function () {
+            lockScreen.style.display = 'none';
+            videoStage.style.display = 'block';
+
+            enterFullscreen();
+
+            try {
+                await video.play();
+            } catch (err) {
+                video.muted = true;
+                await video.play().catch(() => {});
+            }
+        });
+    </script>
+
+</body>
+</html>
