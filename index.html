@@ -1,174 +1,85 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Presentasi Terkunci</title>
+  <title>Siwargawni group's</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #0b0f19;
-      color: #f9fafb;
-      font-family: system-ui, -apple-system, sans-serif;
-      overflow: hidden;
-    }
-
-    .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: #0b0f19;
-    }
-
-    .lock-card {
-      width: 100%;
-      max-width: 420px;
-      padding: 32px 24px;
-      border-radius: 16px;
-      background: #111827;
-      border: 1px solid #1f2937;
-      text-align: center;
-    }
-
-    .lock-card img {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      margin-bottom: 16px;
-    }
-
-    .lock-card h1 {
-      font-size: 1.4rem;
-      margin-bottom: 24px;
-    }
-
-    .btn-unlock {
-      display: inline-block;
-      padding: 12px 28px;
-      border: none;
-      border-radius: 10px;
-      background: #38bdf8;
-      color: #0b0f19;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .video-stage {
-      display: none;
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #000000;
-    }
-
-    .video-stage.active {
-      display: block;
-    }
-
-    #main-video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
-    }
-
-    #debug-msg {
-      display: none;
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      right: 16px;
-      z-index: 30;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: #7f1d1d;
-      color: #fef2f2;
-      font-size: 0.9rem;
-      font-family: monospace;
-      word-break: break-word;
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
     }
   </style>
 </head>
-<body>
-  <div id="lock-screen" class="lock-screen">
-    <div class="lock-card">
-      <img src="https://co.com" alt="Logo Siwargawni">
-      <h1>Presentasi ini terkunci</h1>
-      <button id="unlock-btn" class="btn-unlock">Buka akses nya</button>
+<body class="bg-white text-black">
+
+  <!-- BAGIAN ATAS (Full Layar Awal) -->
+  <section class="min-h-screen flex flex-col items-center justify-center p-6">
+
+    <!-- Logo di Tengah -->
+    <img 
+      src="https://i.ibb.co.com/CsHkC7Qb/Desain-tanpa-judul-12.png" 
+      alt="Logo Siwargawni group's" 
+      class="w-40 h-40 md:w-52 md:h-52 object-contain mb-6"
+    >
+
+    <!-- Tulisan Gede di Bawah -->
+    <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-center text-black mb-10">
+      Siwargawni group's
+    </h1>
+
+    <!-- Deretan Tombol Navigasi (Ganti URL di dalam href="..." dengan direct link Anda) -->
+    <div class="flex flex-wrap items-center justify-center gap-3 max-w-2xl">
+      
+      <!-- Link Blog -->
+      <a href="https://contoh-blog-anda.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-black text-black font-semibold text-sm hover:bg-black hover:text-white transition-colors">
+        Blog
+      </a>
+
+      <!-- Link Showcase Animasi -->
+      <a href="https://contoh-showcase-anda.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-black text-black font-semibold text-sm hover:bg-black hover:text-white transition-colors">
+        Showcase Animasi
+      </a>
+
+      <!-- Link Channel YouTube -->
+      <a href="https://youtube.com/@channel-anda" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-black text-black font-semibold text-sm hover:bg-black hover:text-white transition-colors">
+        Channel YouTube
+      </a>
+
+      <!-- Link Lapor -->
+      <a href="https://contoh-lapor-anda.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-black text-black font-semibold text-sm hover:bg-black hover:text-white transition-colors">
+        Lapor
+      </a>
+
+      <!-- Link Software Download -->
+      <a href="https://contoh-software-anda.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-black text-black font-semibold text-sm hover:bg-black hover:text-white transition-colors">
+        Software Download
+      </a>
+
+      <!-- Link Game -->
+      <a href="https://contoh-game-anda.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-black text-black font-semibold text-sm hover:bg-black hover:text-white transition-colors">
+        Game
+      </a>
+
     </div>
-  </div>
 
-  <div id="video-stage" class="video-stage">
-    <video id="main-video" src="video.mp4" playsinline preload="auto"></video>
-  </div>
+    <!-- Tulisan Kecil di Bawah -->
+    <p class="mt-8 text-xs text-black text-center">
+      Beberapa elemen masih tahap pengembangan
+    </p>
 
-  <div id="debug-msg"></div>
+  </section>
 
-  <script>
-    const targetRedirect = 'https://canva.link';
-    const redirectSeconds = 20;
+  <!-- BAGIAN ABOUT US (Muncul Saat Di-Scroll ke Bawah) -->
+  <section id="about" class="max-w-2xl mx-auto px-6 py-24 border-t border-black/15 text-center">
+    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-black mb-4">
+      About Us
+    </h2>
+    <p class="text-sm sm:text-base text-black leading-relaxed">
+      Selamat datang di <strong>Siwargawni group's</strong>. Kami merupakan wadah kreatif yang berfokus pada pembuatan konten animasi, pengembangan game, perangkat lunak, serta berbagai proyek digital lainnya. Terus ikuti perkembangan karya dan rilis terbaru kami.
+    </p>
+  </section>
 
-    const lockScreen = document.getElementById('lock-screen');
-    const videoStage = document.getElementById('video-stage');
-    const unlockBtn = document.getElementById('unlock-btn');
-    const video = document.getElementById('main-video');
-    const debugMsg = document.getElementById('debug-msg');
-
-    let redirectStarted = false;
-
-    function showError(text) {
-      debugMsg.style.display = 'block';
-      debugMsg.textContent = text;
-    }
-
-    function startRedirectTimer() {
-      if (redirectStarted) return;
-      redirectStarted = true;
-      setTimeout(() => {
-        window.location.href = targetRedirect;
-      }, redirectSeconds * 1000);
-    }
-
-    video.addEventListener('error', () => {
-      const code = video.error ? video.error.code : 'unknown';
-      showError('Video error code: ' + code + ' | src: ' + video.currentSrc);
-    });
-
-    unlockBtn.addEventListener('click', async () => {
-      lockScreen.style.display = 'none';
-      videoStage.classList.add('active');
-
-      try {
-        await video.play();
-      } catch (err) {
-        try {
-          video.muted = true;
-          await video.play();
-        } catch (err2) {
-          showError('Play gagal: ' + err2.name + ' - ' + err2.message);
-        }
-      }
-
-      startRedirectTimer();
-    });
-
-    video.addEventListener('ended', () => {
-      window.location.href = targetRedirect;
-    });
-  </script>
 </body>
 </html>
